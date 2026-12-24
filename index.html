@@ -43,6 +43,7 @@
     display: block; width: 100%; text-decoration: none;
     padding: 16px 18px; border-radius: 16px;
     font-size: 17px; font-weight: 800; margin-bottom: 14px;
+    border: 0; cursor: pointer; font-family: inherit;
     forced-color-adjust: none;
     -webkit-forced-color-adjust: none;
   }
@@ -65,15 +66,48 @@
     <h1>عطاالله</h1>
     <div class="sub">به نام خداوند بخشنده مهربان<br>اپلیکیشن مطالعه و تلاوت قرآن کریم</div>
 
-    <a class="btn btn-download"
-       href="https://github.com/ata136hossen-collab/Ata-and-Quran-app/releases/latest/download/quran-ataallah.apk"
-       download>
-      ⬇ دانلود مستقیم برنامه
-    </a>
+    <button id="dlBtn" class="btn btn-download" onclick="downloadAPK(event)">
+      ⬇ دانلود برنامه
+    </button>
 
     <a class="btn btn-online" href="app.html">📖 برنامه آنلاین</a>
 
     <div class="footer">نسخه قرآن عطاالله</div>
   </div>
+
+  <script>
+    async function downloadAPK(e) {
+      e.preventDefault();
+      const btn = document.getElementById('dlBtn');
+      const original = btn.innerHTML;
+      const apkUrl = 'https://github.com/ata136hossen-collab/Ata-and-Quran-app/releases/latest/download/quran-ataallah.apk';
+
+      btn.innerHTML = '⏳ در حال دانلود...';
+
+      try {
+        const res = await fetch(apkUrl);
+        if (!res.ok) throw new Error('no file');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'quran-ataallah.apk';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function() { URL.revokeObjectURL(url); }, 15000);
+        btn.innerHTML = '✅ دانلود شروع شد';
+        setTimeout(function() { btn.innerHTML = original; }, 2500);
+      } catch (err) {
+        // اگر مرورگر اجازه fetch نداد، دانلود را بدون باز کردن صفحه جدید شروع می‌کند
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = apkUrl;
+        document.body.appendChild(iframe);
+        setTimeout(function() { iframe.remove(); }, 15000);
+        btn.innerHTML = original;
+      }
+    }
+  </script>
 </body>
 </html>
