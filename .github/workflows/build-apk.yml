@@ -29,29 +29,44 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Build project with Capacitor
+      - name: Accept Android licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: Prepare Capacitor project
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
-          mkdir -p www assets
-          echo '<!doctype html><html><body>Quran</body></html>' > www/index.html
+          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
+          mkdir -p www
+          echo "<!doctype html><html><body>Quran</body></html>" > www/index.html
+
           cat > capacitor.config.json << 'EOF'
           {
             "appId": "com.ata.quran",
             "appName": "قرآن عطاالله",
             "webDir": "www",
             "server": {
-              "url": "https://ata136hossen-collab.github.io/Ata-and-Quran-app/",
+              "url": "https://ata136hossen-collab.github.io/Ata-and-Quran-app/app.html",
               "androidScheme": "https"
             }
           }
           EOF
+
           npx cap add android
-          if [ -f icon-512.png ]; then
-            cp icon-512.png assets/icon-only.png
-            npx capacitor-assets generate --android
-          fi
           npx cap sync android
+
+      - name: Set app icon
+        run: |
+          if [ -f icon-512.png ]; then
+            for spec in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+              dir="${spec%%:*}"
+              size="${spec##*:}"
+              target="android/app/src/main/res/mipmap-${dir}/ic_launcher.png"
+              ffmpeg -y -loglevel error -i icon-512.png -vf "scale=${size}:${size}" "$target"
+              round="android/app/src/main/res/mipmap-${dir}/ic_launcher_round.png"
+              if [ -f "$round" ]; then cp "$target" "$round"; fi
+            done
+          fi
 
       - name: Build APK
         run: |
@@ -61,13 +76,13 @@ jobs:
 
       - name: Copy APK
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk quran-ata.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk quran-ataallah.apk
 
       - name: Publish APK to Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: "قرآن عطاالله"
+          tag_name: v1.0
+          name: "قرآن عطاالله v1.0"
           body: "فایل نصب اپلیکیشن قرآن عطاالله برای اندروید"
-          files: quran-ata.apk
+          files: quran-ataallah.apk
           make_latest: true
