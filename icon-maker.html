@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساخت آیکون عطاالله</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0; padding: 24px 16px;
+    background: #0b3d2e; color: #fff;
+    font-family: system-ui, Tahoma, sans-serif;
+    text-align: center;
+  }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  canvas {
+    width: 260px; height: 260px;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+  }
+  .btn {
+    display: block; width: 100%; max-width: 340px;
+    margin: 12px auto; padding: 15px 18px;
+    border: 0; border-radius: 14px;
+    font-size: 16px; font-weight: 700; font-family: inherit;
+    cursor: pointer;
+  }
+  .btn1 { background: #d4af37; color: #0b3d2e; }
+  .btn2 { background: #fff; color: #0b3d2e; }
+  .note {
+    font-size: 13px; color: #cfe3da; line-height: 1.9;
+    max-width: 340px; margin: 20px auto 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>آیکون اختصاصی «عطاالله»</h1>
+<canvas id="cv" width="512" height="512"></canvas>
+
+<button class="btn btn1" id="dl512">⬇ دانلود آیکون ۵۱۲ (icon-512.png)</button>
+<button class="btn btn2" id="dl192">⬇ دانلود آیکون ۱۹۲ (icon-192.png)</button>
+
+<div class="note">
+  روی هر دو دکمه بزن تا عکس‌ها در پوشه Downloads ذخیره شوند.
+  سپس آن دو فایل را در گیت‌هاب آپلود کن.
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+function drawIcon() {
+  const S = 512;
+  ctx.clearRect(0, 0, S, S);
+
+  // پس‌زمینه سبز زمردی
+  const bg = ctx.createRadialGradient(256, 235, 30, 256, 256, 360);
+  bg.addColorStop(0, '#17664d');
+  bg.addColorStop(0.55, '#0b3d2e');
+  bg.addColorStop(1, '#041a14');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, S, S);
+
+  // نقش هندسی ستاره هشت‌پر پشت
+  ctx.save();
+  ctx.translate(256, 256);
+  ctx.strokeStyle = 'rgba(230,193,90,0.22)';
+  ctx.lineWidth = 3;
+  for (let r = 0; r < 2; r++) {
+    ctx.save();
+    ctx.rotate(r * Math.PI / 4);
+    ctx.strokeRect(-175, -175, 350, 350);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(0, 0, 205, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  // حلقه‌های طلایی
+  const gold = ctx.createLinearGradient(80, 80, 432, 432);
+  gold.addColorStop(0, '#fff3b0');
+  gold.addColorStop(0.35, '#e6c15a');
+  gold.addColorStop(0.7, '#b8860b');
+  gold.addColorStop(1, '#f7e08b');
+
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.arc(256, 256, 182, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.lineWidth = 3;
+  ctx.globalAlpha = 0.8;
+  ctx.beginPath(); ctx.arc(256, 256, 166, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // هلال و ستاره کوچک بالا
+  ctx.save();
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  ctx.arc(256, 118, 14, 0.35 * Math.PI, 1.65 * Math.PI);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(263, 114, 11, 0, Math.PI * 2);
+  ctx.fillStyle = '#0e4a38';
+  ctx.fill();
+  // ستاره
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const ang = -Math.PI / 2 + i * Math.PI / 5;
+    const rad = i % 2 === 0 ? 8 : 3.5;
+    const x = 274 + Math.cos(ang) * rad;
+    const y = 112 + Math.sin(ang) * rad;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // نام «عطاالله» با درخشش طلایی
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 98px Amiri, serif';
+  ctx.shadowColor = 'rgba(0,0,0,0.65)';
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 5;
+  ctx.fillStyle = gold;
+  ctx.fillText('عطاالله', 256, 238);
+  ctx.restore();
+
+  // خط جداکننده طلایی
+  ctx.save();
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(165, 288);
+  ctx.lineTo(238, 288);
+  ctx.moveTo(274, 288);
+  ctx.lineTo(347, 288);
+  ctx.stroke();
+  // لوزی وسط
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  ctx.moveTo(256, 280);
+  ctx.lineTo(264, 288);
+  ctx.lineTo(256, 296);
+  ctx.lineTo(248, 288);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // عبارت «قرآن کریم»
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 40px Amiri, serif';
+  ctx.fillStyle = '#fff7dc';
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 8;
+  ctx.fillText('قرآن کریم', 256, 332);
+  ctx.restore();
+
+  // کتاب باز کوچک پایین
+  ctx.save();
+  ctx.translate(256, 392);
+  ctx.fillStyle = '#f7e8b6';
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-46, -14);
+  ctx.quadraticCurveTo(-24, -22, 0, -10);
+  ctx.quadraticCurveTo(24, -22, 46, -14);
+  ctx.lineTo(46, 18);
+  ctx.quadraticCurveTo(24, 10, 0, 22);
+  ctx.quadraticCurveTo(-24, 10, -46, 18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -10);
+  ctx.lineTo(0, 22);
+  ctx.strokeStyle = '#0b3d2e';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.restore();
+}
+
+async function start() {
+  try {
+    await document.fonts.load('700 98px Amiri');
+    await document.fonts.ready;
+  } catch (e) {}
+  drawIcon();
+}
+
+start();
+
+function downloadPNG(size, filename) {
+  const tmp = document.createElement('canvas');
+  tmp.width = size;
+  tmp.height = size;
+  const tctx = tmp.getContext('2d');
+  tctx.imageSmoothingEnabled = true;
+  tctx.imageSmoothingQuality = 'high';
+  tctx.drawImage(cv, 0, 0, size, size);
+
+  tmp.toBlob(function(blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
+  }, 'image/png');
+}
+
+document.getElementById('dl512').onclick = function() {
+  downloadPNG(512, 'icon-512.png');
+};
+document.getElementById('dl192').onclick = function() {
+  downloadPNG(192, 'icon-192.png');
+};
+</script>
+</body>
+</html>
