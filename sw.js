@@ -1,5 +1,5 @@
-const CACHE = 'quran-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE = 'quran-v3';
+const ASSETS = ['./', './index.html', './app.html', './download.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
