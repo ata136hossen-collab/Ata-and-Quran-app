@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قرآن کریم</title>
+<title>قرآن عطاالله</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0b3d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="قرآن کریم">
+<meta name="apple-mobile-web-app-title" content="قرآن عطاالله">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 
@@ -157,7 +160,7 @@
 
 <header>
   <button id="backBtn" class="hbtn hidden">‹</button>
-  <h1 id="title">قرآن کریم</h1>
+  <h1 id="title">قرآن عطاالله</h1>
   <button id="fontDownBtn" class="hbtn hidden">A-</button>
   <button id="fontUpBtn" class="hbtn hidden">A+</button>
   <button id="bookmarksBtn" class="hbtn" title="نشانک‌ها">⭐</button>
@@ -248,7 +251,7 @@ function showView(name) {
   fontDownBtn.classList.toggle('hidden', name !== 'read');
   fontUpBtn.classList.toggle('hidden', name !== 'read');
 
-  if (name === 'list') titleEl.textContent = 'قرآن کریم';
+  if (name === 'list') titleEl.textContent = 'قرآن عطاالله';
   if (name === 'bookmarks') titleEl.textContent = 'نشانک‌های من';
 }
 
