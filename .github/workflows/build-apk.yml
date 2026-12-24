@@ -1,0 +1,73 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build project with Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          mkdir -p www assets
+          echo '<!doctype html><html><body>Quran</body></html>' > www/index.html
+          cat > capacitor.config.json << 'EOF'
+          {
+            "appId": "com.ata.quran",
+            "appName": "قرآن عطاالله",
+            "webDir": "www",
+            "server": {
+              "url": "https://ata136hossen-collab.github.io/Ata-and-Quran-app/",
+              "androidScheme": "https"
+            }
+          }
+          EOF
+          npx cap add android
+          if [ -f icon-512.png ]; then
+            cp icon-512.png assets/icon-only.png
+            npx capacitor-assets generate --android
+          fi
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Copy APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk quran-ata.apk
+
+      - name: Publish APK to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "قرآن عطاالله"
+          body: "فایل نصب اپلیکیشن قرآن عطاالله برای اندروید"
+          files: quran-ata.apk
+          make_latest: true
