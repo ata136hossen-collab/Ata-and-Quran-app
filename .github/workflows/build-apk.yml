@@ -29,9 +29,10 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android licenses
+      - name: Accept Android SDK licenses
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
 
       - name: Prepare Capacitor project
         run: |
@@ -68,11 +69,11 @@ jobs:
             done
           fi
 
-      - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+      - name: Build APK with Gradle Action
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          arguments: assembleDebug
+          build-root-directory: android
 
       - name: Copy APK
         run: |
