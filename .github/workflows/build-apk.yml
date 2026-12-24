@@ -29,7 +29,7 @@ jobs:
       - name: Prepare Capacitor project
         run: |
           npm init -y
-          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
+          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2 @capacitor/assets
           mkdir -p www
           echo "<!doctype html><html><body>Quran</body></html>" > www/index.html
 
@@ -57,17 +57,12 @@ jobs:
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
-      - name: Set app icon
+      - name: Generate app icon
         run: |
           if [ -f icon-512.png ]; then
-            for spec in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
-              dir="${spec%%:*}"
-              size="${spec##*:}"
-              target="android/app/src/main/res/mipmap-${dir}/ic_launcher.png"
-              ffmpeg -y -loglevel error -i icon-512.png -vf "scale=${size}:${size}" "$target"
-              round="android/app/src/main/res/mipmap-${dir}/ic_launcher_round.png"
-              if [ -f "$round" ]; then cp "$target" "$round"; fi
-            done
+            mkdir -p assets
+            cp icon-512.png assets/icon.png
+            npx @capacitor/assets generate --android
           fi
 
       - name: Build APK
