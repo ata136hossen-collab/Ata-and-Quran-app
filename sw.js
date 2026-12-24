@@ -1,6 +1,5 @@
-const CACHE = 'quran-v4';
+const CACHE = 'quran-v7';
 const ASSETS = [
-  './',
   './app.html',
   './manifest.json',
   './icon.svg',
@@ -28,6 +27,18 @@ self.addEventListener('activate', function(e) {
 
 self.addEventListener('fetch', function(e) {
   if (e.request.method !== 'GET') return;
+
+  const url = new URL(e.request.url);
+
+  if (url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' }).catch(function() {
+        return caches.match('./app.html');
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     fetch(e.request).then(function(res) {
       const copy = res.clone();
